@@ -1,1 +1,1 @@
-@if($name)<p class="text-red-600 text-sm mt-2 font-sans" v-if="form.hasError(@js($name))" v-bind="form.$errorAttributes(@js($name))" />@endif
+@if($name)<p class="text-red-500 text-[10px] font-bold uppercase tracking-wide mt-2" v-if="form.hasError(@js($name))" v-bind="form.$errorAttributes(@js($name))" />@endif

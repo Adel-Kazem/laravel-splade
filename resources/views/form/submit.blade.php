@@ -16,29 +16,34 @@
     // Determine button size classes
     switch ($size) {
         case 'large':
-            $sizeClasses = 'px-4 py-2 text-sm';
+            $sizeClasses = 'px-8 py-4 text-sm';
             break;
+        case 'medium':
+            $sizeClasses = 'px-6 py-3 text-xs';
+            break;
+        case 'compact':
         default:
-            $sizeClasses = 'px-3 py-1.5 text-xs';
+            // Changed default to be much more compact (px-4 py-2)
+            $sizeClasses = 'px-4 py-2 text-xs';
             break;
     }
 
     // Determine button type classes
     switch ($type) {
         case 'primary':
-            $buttonClasses = 'primary-button buttonPressable primaryButtonShadow text-white rounded-lg font-semibold';
+            $buttonClasses = 'bg-indigo-600 text-white rounded-2xl font-semibold shadow-xl shadow-indigo-500/20 hover:brightness-110 transition-all active:scale-[0.98]';
             break;
         case 'icon':
-            $buttonClasses = 'bg-white buttonPressable hover:bg-neutral-50 active:bg-[#f7f7f7] boxShadowNormal text-[#303030] rounded-lg font-semibold flex items-center gap-2';
+            $buttonClasses = 'bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-900 dark:text-white rounded-2xl font-semibold shadow-sm hover:bg-stone-50 dark:hover:bg-stone-800 transition-all active:scale-[0.98] flex items-center gap-2';
             break;
         case 'white':
-            $buttonClasses = 'bg-white buttonPressable hover:bg-neutral-50 active:bg-[#f7f7f7] boxShadowNormal text-[#303030] rounded-lg font-semibold';
+            $buttonClasses = 'bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-900 dark:text-white rounded-2xl font-semibold shadow-sm hover:bg-stone-50 dark:hover:bg-stone-800 transition-all active:scale-[0.98]';
             break;
         case 'danger':
-            $buttonClasses = 'bg-red-600 hover:bg-red-700 active:bg-red-800 buttonPressable text-white rounded-lg font-semibold';
+            $buttonClasses = 'bg-red-600 text-white rounded-2xl font-semibold shadow-xl shadow-red-500/20 hover:brightness-110 transition-all active:scale-[0.98]';
             break;
         default:
-            $buttonClasses = 'primary-button buttonPressable primaryButtonShadow text-white rounded-lg font-semibold';
+            $buttonClasses = 'bg-indigo-600 text-white rounded-2xl font-semibold shadow-xl shadow-indigo-500/20 hover:brightness-110 transition-all active:scale-[0.98]';
             break;
     }
 

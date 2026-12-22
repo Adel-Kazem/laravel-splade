@@ -24,29 +24,35 @@
     {{ $attributes->only(['v-if', 'v-show', 'class']) }}
 >
     <template #default="{!! $scope !!}">
-        <label class="block">
+        <div class="group block">
             @includeWhen($label, 'splade::form.label', ['label' => $label])
 
             @if($filepond)
-                <input {{ $attributes->except(['v-if', 'v-show', 'class'])->merge([
-                    'name' => $name,
-                    'multiple' => $multiple,
-                    'type' => 'file',
-                    'data-validation-key' => $validationKey(),
-                ]) }}
-                />
+                <div>
+                    <input {{ $attributes->except(['v-if', 'v-show', 'class'])->merge([
+                        'name' => $name,
+                        'multiple' => $multiple,
+                        'type' => 'file',
+                        'data-validation-key' => $validationKey(),
+                    ]) }}
+                    />
+                </div>
             @else
-                <a @submit.prevent
-                    class="inline-block py-2 px-3 rounded-md border border-gray-300 shadow-sm bg-white hover:bg-gray-100 relative cursor-pointer font-medium text-gray-700 text-sm focus:outline-none focus:ring focus:ring-opacity-50 focus:border-indigo-300 focus:ring-indigo-200 text-center">
+                <div class="relative border-2 border-dashed border-stone-200 dark:border-stone-800 rounded-2xl p-8 flex flex-col items-center justify-center bg-stone-50 dark:bg-stone-900/50 hover:border-indigo-500 dark:hover:border-indigo-400 transition-colors cursor-pointer group/file">
+                    <div class="w-12 h-12 bg-white dark:bg-stone-800 rounded-xl flex items-center justify-center shadow-sm mb-4 group-hover/file:scale-110 transition-transform">
+                        <span class="text-xl text-stone-600 dark:text-stone-400">↑</span>
+                    </div>
 
-                    @if(trim($slot))
-                        {{ $slot }}
-                    @else
-                        {{ $placeholder }}
-                    @endif
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-stone-900 dark:text-stone-100">
+                        @if(trim($slot))
+                            {{ $slot }}
+                        @else
+                            {{ $placeholder }}
+                        @endif
+                    </p>
 
                     <input @change="file.handleFileInput" {{ $attributes->except(['v-if', 'v-show', 'class'])->class([
-                        'invisible absolute inset-0 w-full h-full disabled:opacity-50'
+                        'absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:opacity-50'
                     ])->merge([
                         'name' => $name,
                         'multiple' => $multiple,
@@ -57,11 +63,11 @@
                             accept="{{ implode(',', $accept) }}"
                         @endif
                     />
-                </a>
+                </div>
             @endif
 
             @includeWhen($help, 'splade::form.help', ['help' => $help])
-        </label>
+        </div>
 
         @if(!$filepond && $showFilename)
             <div class="mt-2 text-sm italic" v-if="file.filenames.length > 0">

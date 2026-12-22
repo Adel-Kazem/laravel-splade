@@ -5,17 +5,17 @@
     v-model="{{ $vueModel() }}"
     :dusk="@js($attributes->get('dusk'))"
 >
-    <label class="block">
+    <div class="group block">
         @includeWhen($label, 'splade::form.label', ['label' => $label])
 
         <textarea {{ $attributes->except(['v-if', 'v-show', 'class'])->class(
-            'block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 disabled:opacity-50'
+            'block w-full rounded-xl border-stone-200 dark:border-stone-800 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-500/10 transition-all disabled:opacity-50'
         )->merge([
             'name' => $name,
             'v-model' => $vueModel(),
             'data-validation-key' => $validationKey(),
         ]) }}></textarea>
-    </label>
+    </div>
 
     @includeWhen($help, 'splade::form.help', ['help' => $help])
     @includeWhen($showErrors, 'splade::form.error', ['name' => $validationKey()])
