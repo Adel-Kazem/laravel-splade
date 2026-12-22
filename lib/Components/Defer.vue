@@ -1,152 +1,203 @@
 <script>
-import { default as Axios } from "axios";
+import Axios from "axios";
 import debounce from "lodash-es/debounce";
 
 export default {
+    name: "SpladeDefer",
+
     props: {
         url: {
             type: String,
             required: true,
         },
-
         method: {
             type: String,
-            required: false,
             default: "GET",
         },
-
         acceptHeader: {
             type: String,
-            required: false,
             default: "application/json",
         },
-
         headers: {
             type: Object,
-            required: false,
-            default: () => {
-                return {};
-            },
+            default: () => ({}),
         },
-
         poll: {
             type: Number,
-            required: false,
             default: null,
         },
-
         default: {
             type: Object,
-            required: false,
-            default: () => {
-                return {};
-            },
+            default: () => ({}),
         },
-
         request: {
             type: Object,
-            required: false,
-            default: () => {
-                return {};
-            },
+            default: () => ({}),
         },
-
-        manual: {
-            type: Boolean,
-            required: false,
-            default: false
-        },
-
+        manual: Boolean,
         watchDebounce: {
             type: Number,
-            required: false,
-            default: 0
+            default: 0,
         },
-
         watchValue: {
-            validator() {
-                return true;
-            },
-            required: false,
-            default: null
-        }
+            default: null,
+        },
     },
 
     emits: ["success", "error"],
 
     data() {
         return {
-            response: Object.assign({}, { ...this.default }),
+            response: { ...this.default },
             processing: false,
-            debounceFunction: null,
         };
     },
 
-    watch: {
-        watchValue: {
-            deep: true,
-            handler() {
-                this.processing = true;
+    created() {
+        this.timer = null;
+        this.paused = false;
+        this.started = false;
+        this.generation = 0;
 
-                this.watchDebounce ? this.debounceFunction() : this.performRequest();
-            }
-        }
+        this.later = debounce(
+            () => this.performRequest(),
+            this.watchDebounce
+        );
     },
 
     mounted() {
-        if(!this.manual) {
-            // Wait for the DOM to perform the request.
+        if (!this.manual) {
             this.$nextTick(this.performRequest);
         }
     },
 
-    created() {
-        this.debounceFunction = debounce(() => {
-            this.performRequest();
-        }, this.watchDebounce);
+    deactivated() {
+        this.pause();
+    },
+
+    activated() {
+        if (!this.paused) return;
+
+        this.paused = false;
+
+        if (this.started) {
+            this.schedulePoll();
+        }
+    },
+
+    beforeUnmount() {
+        this.pause();
+    },
+
+    watch: {
+        poll(ms) {
+            this.clearPoll();
+
+            if (this.paused || !(ms > 0)) return;
+
+            if (!this.manual) {
+                this.performRequest();
+            } else if (this.started) {
+                this.schedulePoll();
+            }
+        },
+
+        watchValue: {
+            deep: true,
+
+            handler() {
+                if (this.paused) return;
+
+                this.processing = true;
+
+                if (this.watchDebounce) {
+                    this.later();
+                } else {
+                    this.performRequest();
+                }
+            },
+        },
     },
 
     methods: {
+        clearPoll() {
+            clearTimeout(this.timer);
+            this.timer = null;
+        },
+
+        pause() {
+            this.paused = true;
+            this.generation++;
+            this.clearPoll();
+            this.later.cancel();
+            this.processing = false;
+        },
+
+        schedulePoll() {
+            this.clearPoll();
+
+            if (this.paused || !(this.poll > 0)) return;
+
+            this.timer = setTimeout(() => {
+                this.timer = null;
+
+                if (this.paused) return;
+
+                if (
+                    typeof document !== "undefined"
+                    && document.hidden
+                ) {
+                    this.schedulePoll();
+                    return;
+                }
+
+                this.performRequest();
+            }, this.poll);
+        },
+
         performRequest() {
+            if (this.paused) return;
+
+            this.started = true;
             this.processing = true;
 
-            const headers = {};
+            const generation = this.generation;
 
-            if(this.acceptHeader) {
-                headers.Accept = this.acceptHeader;
-            }
+            const headers = this.acceptHeader
+                ? { Accept: this.acceptHeader }
+                : {};
 
             const config = {
                 url: this.url,
                 method: this.method,
-                headers: { ...headers, ...this.headers }
+                headers: { ...headers, ...this.headers },
             };
 
-            if(Object.keys(this.request).length > 0) {
+            if (Object.keys(this.request).length) {
                 config.data = this.request;
             }
 
             Axios(config)
-                .then((response) => {
-                    this.response = response.data;
+                .then(({ data }) => {
+                    if (generation !== this.generation) return;
+
+                    this.response = data;
                     this.processing = false;
-                    this.$emit("success", response.data);
+                    this.$emit("success", data);
                 })
                 .catch(() => {
+                    if (generation !== this.generation) return;
+
                     this.processing = false;
                     this.$emit("error");
                 });
 
-            if (this.poll) {
-                setTimeout(() => {
-                    this.performRequest();
-                }, this.poll);
-            }
+            this.schedulePoll();
         },
     },
 
     render() {
-        return this.$slots.default({
+        return this.$slots.default?.({
             processing: this.processing,
             response: this.response,
             reload: this.performRequest,

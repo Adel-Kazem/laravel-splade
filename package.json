@@ -1,24 +1,20 @@
 {
   "name": "@protonemedia/laravel-splade",
-  "version": "1.4.19",
+  "version": "1.4.21-fork.1",
   "description": "Laravel Splade: the magic of Inertia.js with the simplicity of Blade.",
-  "private": false,
+  "private": true,
   "author": "Pascal Baljet <pascal@protone.media>",
   "license": "MIT",
   "type": "module",
-  "main": "./dist/protone-media-laravel-splade.umd.cjs",
+  "main": "./dist/protone-media-laravel-splade.cjs",
   "module": "./dist/protone-media-laravel-splade.js",
   "files": [
-    "dist/CompilerErrorMessages*",
-    "dist/jodit.css",
-    "dist/protone-media-laravel-splade.cjs",
-    "dist/protone-media-laravel-splade.js",
-    "dist/style.css"
+    "dist/"
   ],
   "exports": {
     ".": {
       "import": "./dist/protone-media-laravel-splade.js",
-      "require": "./dist/protone-media-laravel-splade.umd.cjs"
+      "require": "./dist/protone-media-laravel-splade.cjs"
     },
     "./dist/style.css": "./dist/style.css",
     "./dist/jodit.css": "./dist/jodit.css"
@@ -26,8 +22,8 @@
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build",
-    "eslint": "./node_modules/.bin/eslint app/resources/js/ lib/ stubs/ --ext .js,.vue --fix",
-    "pre-publish": "composer extract-transitions && npm upgrade && vite build && npm pack"
+    "check:dist": "node scripts/check-dist.mjs",
+    "eslint": "./node_modules/.bin/eslint app/resources/js/ lib/ stubs/ --ext .js,.vue --fix"
   },
   "peerDependencies": {
     "axios": "^0.27 || ^1.1.2",

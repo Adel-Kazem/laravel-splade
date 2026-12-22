@@ -23,9 +23,13 @@ export default defineConfig({
 
     build: {
         lib: {
-            entry: [resolve(__dirname, "lib/main.js"), resolve(__dirname, "lib/jodit.js")],
+            entry: {
+                main: resolve(__dirname, "lib/main.js"),
+                jodit: resolve(__dirname, "lib/jodit.js")
+            },
             name: "ProtoneMediaLaravelSplade",
-            fileName: "protone-media-laravel-splade"
+            formats: ["es", "cjs"],
+            fileName: (format, entryName) => `${entryName === "main" ? "protone-media-laravel-splade" : entryName}.${format === "es" ? "js" : "cjs"}`
         },
         cssCodeSplit: true,
         rollupOptions: {

@@ -1,6 +1,6 @@
 <template>
   <KeepAlive
-    v-if="!$splade.isSsr"
+    v-if="!$splade.isSsr && $spladeOptions.max_keep_alive > 0"
     :max="$spladeOptions.max_keep_alive"
   >
     <Render

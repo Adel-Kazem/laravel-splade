@@ -66,6 +66,8 @@ export default {
                 },
                 set(target, name, value) {
                     set(self.values, name, value);
+
+                    return true;
                 },
             })
         ) : null;

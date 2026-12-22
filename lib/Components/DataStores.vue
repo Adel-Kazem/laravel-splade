@@ -59,6 +59,8 @@ export default {
                 },
                 set(target, name, value) {
                     set(self.stores, name, value);
+
+                    return true;
                 },
             })
         ) : null;

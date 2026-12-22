@@ -2,7 +2,7 @@
   <div>
     <!-- main -->
     <KeepAlive
-      v-if="!Splade.isSsr"
+      v-if="!Splade.isSsr && $spladeOptions.max_keep_alive > 0"
       :max="$spladeOptions.max_keep_alive"
     >
       <Render

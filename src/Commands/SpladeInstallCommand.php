@@ -12,6 +12,9 @@ class SpladeInstallCommand extends Command
     use InstallsSpladeExceptionHandler;
     use InstallsSpladeRouteMiddleware;
 
+    /** The browser half ships inside this Composer package: one source, one version. */
+    public const NPM_SPEC = 'file:vendor/protonemedia/laravel-splade';
+
     public $signature = 'splade:install';
 
     public $description = 'Install the Splade components and resources';
@@ -27,10 +30,14 @@ class SpladeInstallCommand extends Command
 
         $this->installExceptionHandler();
 
+        // npm copies the package instead of linking it, so there is always one Vue
+        file_put_contents(base_path('.npmrc'), "install-links=true\n", FILE_APPEND);
+
         // Install NPM packages...
         $this->updateNodePackages(function ($packages) {
             return [
-                '@protonemedia/laravel-splade' => '^1.4.19',
+                '@protonemedia/laravel-splade' => self::NPM_SPEC,
+                'axios'                        => $packages['axios'] ?? '^1.6.4',
                 '@tailwindcss/forms'           => '^0.5.7',
                 '@tailwindcss/typography'      => '^0.5.10',
                 '@vitejs/plugin-vue'           => '^5.0',
@@ -81,7 +88,7 @@ class SpladeInstallCommand extends Command
         } elseif (file_exists(base_path('yarn.lock'))) {
             $this->runCommands(['yarn install', 'yarn run build']);
         } else {
-            $this->runCommands(['npm install', 'npm run build']);
+            $this->runCommands(['npm install --include=dev', 'npm run build']);
         }
 
         $this->comment('All done');
@@ -164,7 +171,7 @@ class SpladeInstallCommand extends Command
             }
         }
 
-        $process->run(function ($type, $line) {
+        $process->mustRun(function ($type, $line) {
             $this->output->write('    ' . $line);
         });
     }

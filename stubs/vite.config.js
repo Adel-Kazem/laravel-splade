@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import laravel from "laravel-vite-plugin";
 import vue from "@vitejs/plugin-vue";
+import "./vendor/protonemedia/laravel-splade/scripts/check-installed.mjs";
 
 export default defineConfig({
     plugins: [
@@ -18,7 +19,20 @@ export default defineConfig({
             },
         }),
     ],
+
+    resolve: {
+        dedupe: ["vue", "axios"],
+        preserveSymlinks: false,
+    },
+
+    optimizeDeps: {
+        exclude: ["jodit"],
+    },
+
     ssr: {
-        noExternal: ["vue", "@protonemedia/laravel-splade"]
+        noExternal: [
+            "vue",
+            "@protonemedia/laravel-splade",
+        ],
     },
 });

@@ -18,3 +18,8 @@
 /UPGRADING.md       export-ignore
 /phpstan.neon.dist  export-ignore
 /phpstan-baseline.neon  export-ignore
+
+/lib/** text eol=lf
+/dist/** text eol=lf
+/vite.config.js text eol=lf
+/package-lock.json text eol=lf

@@ -272,6 +272,7 @@ class ServiceProvider extends BaseServiceProvider
             Components\PreloadedModal::class,
             Components\Rehydrate::class,
             Components\Script::class,
+            Components\Setup::class,
             Components\Slot::class,
             Components\State::class,
             Components\Table::class,
