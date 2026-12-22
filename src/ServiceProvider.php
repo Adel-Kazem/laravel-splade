@@ -80,6 +80,14 @@ class ServiceProvider extends BaseServiceProvider
             TableMakeCommand::class,
         ]);
 
+        if (
+            $this->app->runningInConsole()
+            && class_exists(\Laravel\Breeze\Console\InstallCommand::class)
+            && method_exists(\Laravel\Breeze\Console\InstallCommand::class, 'installSpladeStack')
+        ) {
+            $this->commands([Commands\SpladeBreezeCommand::class]);
+        }
+
         $this->loadJsonTranslationsFrom(__DIR__ . '/../resources/lang');
         $this->loadJsonTranslationsFrom(lang_path('vendor/splade'));
 

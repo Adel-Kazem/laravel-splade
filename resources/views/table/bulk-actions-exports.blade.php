@@ -22,8 +22,7 @@
                         v-if="table.hasSelectedItems"
                         class="text-left w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-gray-900 font-normal"
                         @click.prevent="table.performBulkAction(
-                        @js($bulkAction->getUrl(['wildId' => $bulkAction->extraParameters])),
-                        @js($bulkAction->getUrl()),
+                        @js($bulkAction->getUrl($bulkAction->extraParameters === '' ? [] : ['wildId' => $bulkAction->extraParameters])),
                         @js($bulkAction->confirm),
                         @js($bulkAction->confirmText),
                         @js($bulkAction->confirmButton),

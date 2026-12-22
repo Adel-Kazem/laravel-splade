@@ -12,6 +12,8 @@ class BulkAction
 {
     public bool|string $requirePassword = false;
 
+    public string $extraParameters = '';
+
     /**
      * This class represents a bulk action within a Splade Table.
      *
